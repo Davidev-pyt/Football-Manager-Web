@@ -1,54 +1,69 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brasfoot / Manager JS</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Football Manager Web</title>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
-
-  <!-- Cabeçalho com o Saldo -->
-  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-10">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <h1 class="text-xl font-bold tracking-tight text-white">
-         Clube <span class="text-emerald-400">Manager</span>
+<body class="bg-slate-950 text-white">
+      <!-- Cabeçalho (Header) -->
+  <header class="bg-slate-800 border-b border-slate-700 p-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+      
+      <!-- Nome do Clube -->
+      <h1 id="clube-nome" class="text-2xl font-bold text-emerald-400">
+        Vasco da Gama
       </h1>
 
-      <div class="bg-slate-800 border border-slate-700 px-4 py-2 rounded-lg flex items-center gap-2">
-        <span class="text-xs text-slate-400 uppercase font-semibold">Caixa:</span>
-        <span id="saldo-clube" class="text-emerald-400 font-bold text-lg">R$ 0.0M</span>
+      <!-- Status (Saldo, Rodada e Pontos) -->
+      <div class="flex flex-wrap gap-6 text-sm sm:text-base">
+        <div class="bg-slate-900 px-4 py-2 rounded-lg border border-slate-700">
+          <span class="text-slate-400">Saldo:</span>
+          <strong id="clube-saldo" class="text-emerald-400 ml-1">R$ 100,0M</strong>
+        </div>
+
+        <div class="bg-slate-900 px-4 py-2 rounded-lg border border-slate-700">
+          <span class="text-slate-400">Rodada:</span>
+          <strong id="clube-rodada" class="text-white ml-1">1</strong>
+        </div>
+
+        <div class="bg-slate-900 px-4 py-2 rounded-lg border border-slate-700">
+          <span class="text-slate-400">Pontos:</span>
+          <strong id="clube-pontos" class="text-amber-400 ml-1">0</strong>
+        </div>
       </div>
+
     </div>
   </header>
 
-  <!-- Conteúdo Principal (Duas colunas no desktop) -->
-  <main class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+  <!-- Duas Colunas Principais (Grid) -->
+  <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
     
-    <!-- Coluna 1: Elenco Atual -->
-    <section>
-      <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-        Meu Elenco
+    <!-- Coluna 1: Seu Elenco -->
+    <section class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg">
+      <h2 class="text-xl font-semibold mb-4 pb-2 border-b border-slate-700 flex items-center gap-2">
+        Seu Elenco
       </h2>
       <div id="lista-elenco" class="space-y-3">
-        <!-- Cards do elenco serão inseridos aqui pelo JS -->
+        <!-- O JavaScript vai desenhar os cards aqui -->
       </div>
     </section>
 
     <!-- Coluna 2: Mercado da Bola -->
-    <section>
-      <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-         Mercado da Bola
+    <section class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg">
+      <h2 class="text-xl font-semibold mb-4 pb-2 border-b border-slate-700 flex items-center gap-2">
+        Mercado da Bola
       </h2>
       <div id="lista-mercado" class="space-y-3">
-        <!-- Cards do mercado serão inseridos aqui pelo JS -->
+        <!-- O JavaScript vai desenhar os cards aqui -->
       </div>
     </section>
 
   </main>
 
-  <!-- Importação do seu JavaScript -->
+  <script src="js/database.js"></script>
+  <script src="js/state.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
